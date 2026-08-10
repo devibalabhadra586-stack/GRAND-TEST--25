@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APTET 2026 - Telugu | GRAND TEST 25</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .header-section {
+            text-align: center;
+            background: linear-gradient(135deg, #16a085, #2ecc71);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .header-section h1 { margin: 0; font-size: 28px; font-weight: bold; }
+        .header-section h2 { margin: 10px 0 5px 0; font-size: 22px; color: #fff; }
+        .header-section h3 { margin: 0; font-size: 18px; color: #ecf0f1; font-weight: normal; }
+        .date-badge {
+            display: inline-block;
+            background-color: #f39c12;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+            border: 2px solid #fff;
+        }
+
+        .timer-display {
+            background-color: #2c3e50;
+            color: #f1c40f;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .timer-text { margin-left: auto; margin-right: auto; }
+        
+        .timer-warning {
+            background-color: #c0392b;
+            color: white;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-print {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-print:hover { background-color: #2980b9; }
+
+        .question-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #fafafa;
+        }
+        .question-text {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #c0392b;
+            line-height: 1.4;
+        }
+        .section-title {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .options { list-style-type: none; padding: 0; }
+        .options li {
+            margin-bottom: 10px; padding: 10px; background: #fff;
+            border: 1px solid #ccc; border-radius: 5px; cursor: pointer; transition: 0.3s;
+            font-size: 16px;
+        }
+        .options li:hover { background: #e8f6f3; }
+        .options li.correct { background: #C8E6C9; border-color: #4CAF50; color: #1B5E20; }
+        .options li.incorrect { background: #FFCDD2; border-color: #EF5350; color: #B71C1C; }
+        input[type="radio"] { margin-right: 10px; cursor: pointer; }
+        
+        .btn-group { margin-top: 15px; display: flex; gap: 10px; }
+        button {
+            padding: 10px 15px; border: none; border-radius: 5px; font-size: 15px;
+            cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        .btn-hint { background-color: #f1c40f; color: #333; }
+        .btn-hint:hover { background-color: #f39c12; }
+        .btn-check { background-color: #2ecc71; color: white; }
+        .btn-check:hover { background-color: #27ae60; }
+        
+        button:disabled { background-color: #95a5a6; cursor: not-allowed; }
+
+        .feedback-box {
+            margin-top: 15px; padding: 15px; border-radius: 5px; display: none; font-size: 16px;
+        }
+        .correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .incorrect { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        
+        .explanation { margin-top: 10px; font-style: italic; border-top: 1px solid #ccc; padding-top: 10px; }
+
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.6);
+        }
+        .modal-content {
+            background-color: #fff; margin: 15% auto; padding: 20px;
+            border: 1px solid #888; width: 60%; border-radius: 8px; text-align: center;
+        }
+        .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: black; }
+        
+        /* Footer Styles */
+        .footer-section {
+            text-align: center;
+            background-color: #fdf2e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid #fad7a1;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        .footer-section p { margin: 2px 0; font-size: 16px; }
+        .footer-name { font-size: 20px; font-weight: bold; color: #d35400; margin-bottom: 5px !important;}
+
+        @media print {
+            body { background-color: white; color: black; padding: 0; }
+            .container { box-shadow: none; padding: 0; width: 100%; max-width: 100%; }
+            .header-section { background: white; color: black; border: 2px solid black; box-shadow: none; margin-bottom: 15px; padding: 10px;}
+            .header-section h1, .header-section h2, .header-section h3 { color: black !important; margin: 5px 0; }
+            .date-badge { border: 1px solid black; color: black; background: white; margin-top: 5px; }
+            .timer-display, .btn-group, .feedback-box, .btn-print, #hintModal { display: none !important; }
+            .question-card { border: none; padding: 10px 0; background-color: white; margin-bottom: 10px; page-break-inside: avoid; border-bottom: 1px dashed #ccc; border-radius: 0; }
+            .section-title { background: #eee; color: black; border: 1px solid black; }
+            .options li { border: none; padding: 5px 0; margin-bottom: 5px; background: white; font-size: 15px;}
+            .footer-section { background-color: white; border: none; border-top: 2px solid black; margin-top: 10px; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-bar">
+    <button class="nav-btn nav-home" onclick="goHome()">🏠 HOME</button>
+    <button class="nav-btn nav-score" onclick="showScore()">📊 SCORE: <span id="scoreDisplay">0/30</span></button>
+</div>
+
+<div class="container">
+    
+    <div class="header-section">
+        <h2>SURESHMATHSMATERIAL</h2>
+        <h1>APTET 2026 - Telugu (Paper-I & II)</h1>
+        <!-- <h2>Mega Quiz 34 - మోడల్ పేపర్</h2> -->
+        <!-- <h3>కాఠిన్యత పెంచిన 30 ప్రశ్నలు</h3> -->
+        <div class="date-badge" id="current-date">GRAND TEST 25</div>
+    </div>
+
+    <div id="timer" class="timer-display">
+        <span class="timer-text" id="time-text">సమయం: 30:00</span>
+        <button class="btn-print" onclick="window.print()">🖨️ Print</button>
+    </div>
+
+    <div id="quiz-container">
+        <div class="section-title">భాగం-ఎ : తెలుగు కంటెంట్ (24 ప్రశ్నలు)</div>
+        <div id="content-questions"></div>
+        
+        <div class="section-title" style="margin-top: 30px;">భాగం-బి : తెలుగు బోధనా పద్ధతులు (6 ప్రశ్నలు)</div>
+        <div id="methodology-questions"></div>
+    </div>
+
+    <!-- Developer Footer -->
+    <div class="footer-section">
+        <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 10px;"><i>Prepared & Developed by</i></p>
+        <p class="footer-name">K. Muneeswara Reddy</p>
+        <!-- <p><b>SA (Maths)</b></p>
+        <p>ZPHS Gundeligunta</p>
+        <p>Tirupati dist</p> -->
+    </div>
+
+</div>
+
+<div id="hintModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeHint()">&times;</span>
+        <h3 style="color:#f39c12;">💡 సూచన</h3>
+        <p id="hintTextTe" style="font-weight:bold; font-size:18px; color:#c0392b;"></p>
+    </div>
+</div>
+
+<script>
+    let correctCount = 0;
+    let totalQuestions = 30;
+    
+    function goHome() {
+        window.location.href = 'index.html';
+    }
+    
+    function showScore() {
+        alert(`📊 మీ ప్రస్తుత స్కోర్: ${correctCount}/${totalQuestions}\n\nసరైన సమాధానాలు: ${correctCount}`);
+    }
+    
+    const questionsData = [
+        // --- CONTENT QUESTIONS (1-24) ---
+        {
+            id: 1, type: "content",
+            q_te: "'సూర్యోదయం' (సూర్య + ఉదయం) అనే పదంలో జరిగిన సంధి ఏమిటి?",
+            options: [
+                { id: "A", te: "సవర్ణదీర్ఘ సంధి" },
+                { id: "B", te: "గుణ సంధి" },
+                { id: "C", te: "వృద్ధి సంధి" },
+                { id: "D", te: "యణాదేశ సంధి" }
+            ],
+            answer: "B",
+            hint_te: "అకారానికి 'ఉ' కారం పరమైనప్పుడు 'ఓ' కారం వస్తుంది.",
+            exp_te: "సూర్య + ఉదయం = సూర్యోదయం. అకారానికి ఇ, ఉ, ఋ లు పరమైతే క్రమంగా ఏ, ఓ, అర్ లు వస్తాయి. ఇది గుణ సంధి."
+        },
+        {
+            id: 2, type: "content",
+            q_te: "'త్రిభుజం' (మూడు భుజాలు కలది) అనేది ఏ సమాసం?",
+            options: [
+                { id: "A", te: "ద్వంద్వ సమాసం" },
+                { id: "B", te: "కర్మధారయ సమాసం" },
+                { id: "C", te: "ద్విగు సమాసం" },
+                { id: "D", te: "బహువ్రీహి సమాసం" }
+            ],
+            answer: "C",
+            hint_te: "మొదటి పదం ఒక సంఖ్యను సూచిస్తుంది.",
+            exp_te: "మూడు సంఖ్య గల భుజాలు. పూర్వ పదంలో సంఖ్యావాచకం ఉన్నది కాబట్టి ఇది ద్విగు సమాసం."
+        },
+        {
+            id: 3, type: "content",
+            q_te: "వృత్త పద్యాలలో 'ఉత్పలమాల' పద్య పాదంలో వచ్చే గణాలు ఏవి?",
+            options: [
+                { id: "A", te: "మ-స-జ-స-త-త-గ" },
+                { id: "B", te: "న-జ-భ-జ-జ-జ-ర" },
+                { id: "C", te: "స-భ-ర-న-మ-య-వ" },
+                { id: "D", te: "భ-ర-న-భ-భ-ర-వ" }
+            ],
+            answer: "D",
+            hint_te: "ఈ పద్యంలో ప్రతి పాదంలో 20 అక్షరాలు ఉంటాయి.",
+            exp_te: "ఉత్పలమాల పద్యంలో ప్రతి పాదంలో భ-ర-న-భ-భ-ర-వ అనే గణాలు వస్తాయి. యతి స్థానం 10వ అక్షరం."
+        },
+        {
+            id: 4, type: "content",
+            q_te: "పద్య పాదంలోని మొదటి అక్షరాన్ని ఛందస్సులో ఏమని పిలుస్తారు?",
+            options: [
+                { id: "A", te: "ప్రాస" },
+                { id: "B", te: "యతి" },
+                { id: "C", te: "గణం" },
+                { id: "D", te: "మాత్ర" }
+            ],
+            answer: "B",
+            hint_te: "పద్య పాదంలో మొదటి అక్షరానికి, నిర్ణీత స్థానంలో ఉండే అక్షరానికి ఉండే మైత్రి.",
+            exp_te: "పద్య పాదంలోని మొదటి అక్షరాన్ని 'యతి' అని అంటారు. రెండవ అక్షరాన్ని 'ప్రాస' అంటారు."
+        },
+        {
+            id: 5, type: "content",
+            q_te: "'ఆకాశం' అనే పదానికి సమానార్థక పదాలు (పర్యాయపదాలు) ఏవి?",
+            options: [
+                { id: "A", te: "అవని, పుడమి, ధరణి" },
+                { id: "B", te: "నింగి, గగనం, అంబరం" },
+                { id: "C", te: "జలం, నీరు, ఉదకం" },
+                { id: "D", te: "అనలం, అగ్ని, నిప్పు" }
+            ],
+            answer: "B",
+            hint_te: "పైన అనంతంగా వ్యాపించి ఉన్నది.",
+            exp_te: "ఆకాశం పదానికి నింగి, గగనం, అంబరం, అంతరిక్షం అని పర్యాయపదాలు ఉన్నాయి."
+        },
+        {
+            id: 6, type: "content",
+            q_te: "'భూమి' అనే సంస్కృత పదానికి వికృతి పదం ఏది?",
+            options: [
+                { id: "A", te: "బువి" },
+                { id: "B", te: "బూమి" },
+                { id: "C", te: "భువి" },
+                { id: "D", te: "పొడమి" }
+            ],
+            answer: "B",
+            hint_te: "అక్షర రూపం సరళంగా మారుతుంది.",
+            exp_te: "సంస్కృత సమమైన 'భూమి' కు వాడుకలోని ప్రాకృత/వికృతి పదం 'బూమి'."
+        },
+        {
+            id: 7, type: "content",
+            q_te: "\"రాముడు రేపు బడికి వెళ్తాడు\" - ఇది ఏ కాలానికి చెందిన వాక్యం?",
+            options: [
+                { id: "A", te: "వర్తమాన కాలం" },
+                { id: "B", te: "భూత కాలం" },
+                { id: "C", te: "తద్ధర్మ కాలం" },
+                { id: "D", te: "భవిష్యత్ కాలం" }
+            ],
+            answer: "D",
+            hint_te: "పని ఇంకా జరగలేదు, ముందు జరగబోతోంది.",
+            exp_te: "'రేపు వెళ్తాడు' అంటే పని భవిష్యత్తులో జరుగుతుంది కాబట్టి ఇది భవిష్యత్ కాలం."
+        },
+        {
+            id: 8, type: "content",
+            q_te: "'గుండెలు బాదుకొను' అనే జాతీయాన్ని ఏ సందర్భంలో వాడతారు?",
+            options: [
+                { id: "A", te: "చాలా సంతోషం వచ్చినప్పుడు" },
+                { id: "B", te: "తీవ్రమైన దుఃఖం లేదా బాధ కలిగినప్పుడు" },
+                { id: "C", te: "కోపం వచ్చినప్పుడు" },
+                { id: "D", te: "ఆశ్చర్యపడినప్పుడు" }
+            ],
+            answer: "B",
+            hint_te: "తట్టుకోలేని శోకం.",
+            exp_te: "ఎవరైనా తీవ్రమైన విషాదంలో ఉన్నప్పుడు లేదా తీరని నష్టం జరిగినప్పుడు తట్టుకోలేక ఏడవడాన్ని 'గుండెలు బాదుకొను' అనే జాతీయంతో వ్యవహరిస్తారు."
+        },
+        {
+            id: 9, type: "content",
+            q_te: "తెలుగులో 'తొలి పద్య కావ్యం' గా దేనిని పరిగణిస్తారు?",
+            options: [
+                { id: "A", te: "ఆంధ్ర మహాభాగవతం" },
+                { id: "B", te: "శ్రీమదాంధ్ర మహాభారతం" },
+                { id: "C", te: "రామాయణ కల్పవృక్షం" },
+                { id: "D", te: "మనుచరిత్ర" }
+            ],
+            answer: "B",
+            hint_te: "దీనిని నన్నయ్య, తిక్కన, ఎర్రాప్రగడ రచించారు.",
+            exp_te: "నన్నయ్య ప్రారంభించిన 'శ్రీమదాంధ్ర మహాభారతం' ను తెలుగులో తొలి పద్య కావ్యంగా (ఆది కావ్యం) పరిగణిస్తారు."
+        },
+        {
+            id: 10, type: "content",
+            q_te: "క్రింది వాటిలో 'క్త్వార్థకం' (భూతకాల అసమాపక క్రియ) ఏది?",
+            options: [
+                { id: "A", te: "చేస్తూ" },
+                { id: "B", te: "చేస్తే" },
+                { id: "C", te: "చేసి" },
+                { id: "D", te: "చేయక" }
+            ],
+            answer: "C",
+            hint_te: "పని పూర్తయింది అని తెలుపుతుంది.",
+            exp_te: "గతంలో ఒక పని జరిగిపోయిందని తెలిపే అసమాపక క్రియను క్త్వార్థకం అంటారు. (ఉదా: చూసి, చేసి, వెళ్లి)."
+        },
+        {
+            id: 11, type: "content",
+            q_te: "సమాసాలలో 'దేశభక్తి' (దేశం యందు భక్తి) అనేది ఏ సమాసం?",
+            options: [
+                { id: "A", te: "షష్ఠీ తత్పురుష" },
+                { id: "B", te: "సప్తమీ తత్పురుష" },
+                { id: "C", te: "చతుర్థీ తత్పురుష" },
+                { id: "D", te: "పంచమీ తత్పురుష" }
+            ],
+            answer: "B",
+            hint_te: "అందున్, నన్.",
+            exp_te: "దేశము 'నందు' భక్తి. 'అందున్, నన్' అనేవి సప్తమీ విభక్తి ప్రత్యయాలు. కాబట్టి ఇది సప్తమీ తత్పురుష సమాసం."
+        },
+        {
+            id: 12, type: "content",
+            q_te: "'అమృతం' అనే పదానికి నానార్థాలు ఏమిటి?",
+            options: [
+                { id: "A", te: "కోరిక, దిక్కు" },
+                { id: "B", te: "సుధ, పాలు, నీరు" },
+                { id: "C", te: "విషం, మరణం, చీకటి" },
+                { id: "D", te: "సూర్యుడు, చంద్రుడు" }
+            ],
+            answer: "B",
+            hint_te: "దేవతల పానీయం మరియు జీవజలం.",
+            exp_te: "అమృతం అనగా సుధ, పాలు, నీరు, నెయ్యి, ముక్తి అని నానార్థాలు ఉన్నాయి."
+        },
+        {
+            id: 13, type: "content",
+            q_te: "పొడుపుకథను పూరించండి: \"అడవిలో పుట్టింది, అడవిలో పెరిగింది, మా ఇంటికి వచ్చింది......\"",
+            options: [
+                { id: "A", te: "తైతక్కలాడింది" },
+                { id: "B", te: "నల్లగా మారింది" },
+                { id: "C", te: "పచ్చగా నవ్వింది" },
+                { id: "D", te: "బుట్టగా మారింది" }
+            ],
+            answer: "A",
+            hint_te: "ఇది మజ్జిగ చిలికే కవ్వం గురించిన పొడుపుకథ.",
+            exp_te: "\"అడవిలో పుట్టింది, అడవిలో పెరిగింది, మా ఇంటికి వచ్చింది తైతక్కలాడింది\" (జవాబు: కవ్వం)."
+        },
+        {
+            id: 14, type: "content",
+            q_te: "\"సీత పాట పాడుతూ, నాట్యం చేసింది\" - ఇది ఏ వాక్యం?",
+            options: [
+                { id: "A", te: "సామాన్య వాక్యం" },
+                { id: "B", te: "సంయుక్త వాక్యం" },
+                { id: "C", te: "సంక్లిష్ట వాక్యం" },
+                { id: "D", te: "సందేహార్థక వాక్యం" }
+            ],
+            answer: "C",
+            hint_te: "ఒక అసమాపక క్రియ మరియు ఒక సమాపక క్రియ ఉన్నాయి.",
+            exp_te: "ఒకటి లేదా అంతకంటే ఎక్కువ అసమాపక క్రియలు (పాడుతూ) ఉండి, ఒక సమాపక క్రియతో ముగిస్తే అది సంక్లిష్ట వాక్యం."
+        },
+        {
+            id: 15, type: "content",
+            q_te: "'చంద్రబింబం వంటి ముఖం' - ఇందులో అలంకారం ఏమిటి?",
+            options: [
+                { id: "A", te: "ఉత్ప్రేక్షాలంకారం" },
+                { id: "B", te: "అతిశయోక్తి అలంకారం" },
+                { id: "C", te: "రూపకాలంకారం" },
+                { id: "D", te: "ఉపమాలంకారం" }
+            ],
+            answer: "D",
+            hint_te: "పోలికను స్పష్టంగా చెబుతోంది.",
+            exp_te: "ముఖాన్ని (ఉపమేయం) చంద్రబింబంతో (ఉపమానం) 'వంటి/వలె' అనే ఉపమావాచకం ద్వారా అందంగా పోల్చారు కాబట్టి ఇది ఉపమాలంకారం."
+        },
+        {
+            id: 16, type: "content",
+            q_te: "'మామిడిచెట్టు' అనేది ఏ సమాసం?",
+            options: [
+                { id: "A", te: "విశేషణ పూర్వపద కర్మధారయ సమాసం" },
+                { id: "B", te: "సంభావన పూర్వపద కర్మధారయ సమాసం" },
+                { id: "C", te: "విశేషణ ఉత్తరపద కర్మధారయ సమాసం" },
+                { id: "D", te: "షష్ఠీ తత్పురుష సమాసం" }
+            ],
+            answer: "B",
+            hint_te: "పూర్వ పదం ఒక పేరును (సంజ్ఞను) సూచిస్తుంది.",
+            exp_te: "మామిడి అను పేరుగల చెట్టు. పూర్వ పదం ఒక పేరును (సంజ్ఞను) తెలిపితే అది సంభావన పూర్వపద కర్మధారయ సమాసం అవుతుంది."
+        },
+        {
+            id: 17, type: "content",
+            q_te: "'కృపాణము' పదానికి పర్యాయపదాలు ఏవి?",
+            options: [
+                { id: "A", te: "విల్లు, ధనుస్సు" },
+                { id: "B", te: "కత్తి, అసి, ఖడ్గం" },
+                { id: "C", te: "బాణం, శరం" },
+                { id: "D", te: "ఈటె, బల్లెం" }
+            ],
+            answer: "B",
+            hint_te: "యుద్ధంలో వీరులు ఉపయోగించే ఆయుధం.",
+            exp_te: "కృపాణము అనగా కత్తి, అసి, ఖడ్గం, కరవాలం అని పర్యాయపదాలు."
+        },
+        {
+            id: 18, type: "content",
+            q_te: "ద్విపద ఛందస్సులో ప్రతి పాదంలో ఉండే గణాలు ఏవి?",
+            options: [
+                { id: "A", te: "3 ఇంద్ర గణాలు, 1 సూర్య గణం" },
+                { id: "B", te: "2 ఇంద్ర గణాలు, 2 సూర్య గణాలు" },
+                { id: "C", te: "4 ఇంద్ర గణాలు" },
+                { id: "D", te: "1 ఇంద్ర గణం, 3 సూర్య గణాలు" }
+            ],
+            answer: "A",
+            hint_te: "మొత్తం నాలుగు గణాలు వస్తాయి.",
+            exp_te: "ద్విపద ఛందస్సులో ప్రతి పాదంలో వరుసగా 3 ఇంద్ర గణాలు, చివరన 1 సూర్య గణం ఉంటాయి."
+        },
+        {
+            id: 19, type: "content",
+            q_te: "'అభ్యాసం' (అభి + ఆసం) పదం వ్యాకరణ రీత్యా ఏ సంధి?",
+            options: [
+                { id: "A", te: "సవర్ణదీర్ఘ సంధి" },
+                { id: "B", te: "గుణ సంధి" },
+                { id: "C", te: "యణాదేశ సంధి" },
+                { id: "D", te: "వృద్ధి సంధి" }
+            ],
+            answer: "C",
+            hint_te: "ఇ కారానికి అచ్చు పరమై య వత్తు వచ్చింది.",
+            exp_te: "అభి + ఆసం = అభ్యాసం. 'ఇ' కారానికి అసవర్ణమైన అచ్చు పరమై 'య' ఏకాదేశంగా వచ్చింది కాబట్టి ఇది యణాదేశ సంధి."
+        },
+        {
+            id: 20, type: "content",
+            q_te: "\"దొంగలు పోలీసులను చూసి పారిపోయారు\" - ఈ వాక్యంలో అసమాపక క్రియ ఏది?",
+            options: [
+                { id: "A", te: "దొంగలు" },
+                { id: "B", te: "చూసి" },
+                { id: "C", te: "పారిపోయారు" },
+                { id: "D", te: "పోలీసులను" }
+            ],
+            answer: "B",
+            hint_te: "పూర్తి కాని పనిని తెలిపే పదం.",
+            exp_te: "వాక్యంలో పని పూర్తయినట్లు తెలిపేది సమాపక క్రియ (పారిపోయారు), పూర్తి కాలేదని తెలిపేది అసమాపక క్రియ (చూసి)."
+        },
+        {
+            id: 21, type: "content",
+            q_te: "సామెతను పూర్తి చేయండి: \"అన్నం ఉడికిందో లేదో తెలుసుకోవడానికి......\"",
+            options: [
+                { id: "A", te: "ఒక మెతుకు పట్టి చూస్తే చాలు" },
+                { id: "B", te: "అంతా తినాలి" },
+                { id: "C", te: "నీళ్లు పోయాలి" },
+                { id: "D", te: "గరిటెతో తిప్పాలి" }
+            ],
+            answer: "A",
+            hint_te: "మొత్తం విషయాన్ని గ్రహించడానికి ఒక చిన్న ఉదాహరణ చాలు.",
+            exp_te: "ఒక వ్యక్తి లేదా విషయం యొక్క స్వభావాన్ని తెలుసుకోవడానికి ఒక చిన్న సంఘటన చాలు అని చెప్పడానికి ఈ సామెతను వాడతారు."
+        },
+        {
+            id: 22, type: "content",
+            q_te: "'మిత్రుడు' పదానికి గల నానార్థాలు ఏమిటి?",
+            options: [
+                { id: "A", te: "శత్రువు, ద్రోహి" },
+                { id: "B", te: "స్నేహితుడు, సూర్యుడు" },
+                { id: "C", te: "గురువు, తండ్రి" },
+                { id: "D", te: "చంద్రుడు, నక్షత్రం" }
+            ],
+            answer: "B",
+            hint_te: "ఆపదలో ఆదుకునేవాడు మరియు ఆకాశంలో వెలుగునిచ్చేవాడు.",
+            exp_te: "మిత్రుడు అనగా స్నేహితుడు (Friend) మరియు సూర్యుడు (Sun) అని రెండు విభిన్న అర్థాలు (నానార్థాలు) ఉన్నాయి."
+        },
+        {
+            id: 23, type: "content",
+            q_te: "అన్యపదార్థ ప్రాధాన్యం గల సమాసం ఏది?",
+            options: [
+                { id: "A", te: "ద్వంద్వ సమాసం" },
+                { id: "B", te: "ద్విగు సమాసం" },
+                { id: "C", te: "బహువ్రీహి సమాసం" },
+                { id: "D", te: "కర్మధారయ సమాసం" }
+            ],
+            answer: "C",
+            hint_te: "సమాసంలో ఉన్న పదాల అర్థం కాకుండా వేరొక అర్థాన్ని (మూడో వ్యక్తిని) సూచిస్తుంది.",
+            exp_te: "సమాసంలోని పదాల అర్థాలకు కాకుండా, వాటి ద్వారా స్ఫురించే వేరొక అర్థానికి ప్రాధాన్యత ఉంటే దానిని బహువ్రీహి సమాసం అంటారు."
+        },
+        {
+            id: 24, type: "content",
+            q_te: "\"అరెరే! ఎంత ప్రమాదం జరిగింది!\" - ఇది ఏ వాక్యం?",
+            options: [
+                { id: "A", te: "ప్రశ్నార్థక వాక్యం" },
+                { id: "B", te: "ఆశ్చర్యార్థక వాక్యం" },
+                { id: "C", te: "విద్యర్థక వాక్యం" },
+                { id: "D", te: "ప్రార్థనార్థక వాక్యం" }
+            ],
+            answer: "B",
+            hint_te: "విషాదం లేదా ఆశ్చర్యాన్ని వ్యక్తం చేస్తుంది.",
+            exp_te: "సంతోషం, బాధ, ఆశ్చర్యం, భయం వంటి భావోద్వేగాలను తెలిపే వాక్యం కాబట్టి ఇది ఆశ్చర్యార్థక వాక్యం."
+        },
+
+        // --- METHODOLOGY QUESTIONS (25-30) ---
+        {
+            id: 25, type: "methodology",
+            q_te: "భాషా నైపుణ్యాల (LSRW) అభివృద్ధిలో సహజమైన క్రమం ఏది?",
+            options: [
+                { id: "A", te: "పఠనం, లేఖనం, శ్రవణం, భాషణం" },
+                { id: "B", te: "శ్రవణం, భాషణం, పఠనం, లేఖనం" },
+                { id: "C", te: "భాషణం, శ్రవణం, పఠనం, లేఖనం" },
+                { id: "D", te: "శ్రవణం, పఠనం, భాషణం, లేఖనం" }
+            ],
+            answer: "B",
+            hint_te: "శిశువు పుట్టిన తర్వాత మొదట వింటాడు, తర్వాత మాట్లాడతాడు.",
+            exp_te: "భాషా నైపుణ్యాల క్రమం: శ్రవణం (Listening), భాషణం (Speaking), పఠనం (Reading), లేఖనం (Writing)."
+        },
+        {
+            id: 26, type: "methodology",
+            q_te: "జాతీయ విద్యా ప్రణాళిక చట్రం (NCF-2005) యొక్క ప్రధాన ఉద్దేశం ఏమిటి?",
+            options: [
+                { id: "A", te: "బట్టీ పట్టే విధానం (Rote learning) నుండి అభ్యసనను దూరంగా ఉంచడం" },
+                { id: "B", te: "పరీక్షల సంఖ్యను పెంచడం" },
+                { id: "C", te: "కేవలం ఆంగ్ల మాధ్యమంలోనే బోధించడం" },
+                { id: "D", te: "సిలబస్ ను కఠినతరం చేయడం" }
+            ],
+            answer: "A",
+            hint_te: "అర్థం చేసుకోకుండా కంఠస్థం చేసే పద్ధతికి స్వస్తి పలకడం.",
+            exp_te: "NCF-2005 విద్యార్థులను బట్టీ విధానం నుండి దూరం చేసి, జ్ఞానాన్ని నిజ జీవితానికి అనుసంధానించాలని సూచించింది."
+        },
+        {
+            id: 27, type: "methodology",
+            q_te: "మౌన పఠనం (Silent Reading) వల్ల కలిగే ప్రధాన ప్రయోజనం ఏమిటి?",
+            options: [
+                { id: "A", te: "ఉచ్చారణ దోషాలు పోతాయి" },
+                { id: "B", te: "విషయాన్ని వేగంగా, లోతుగా అర్థం చేసుకుంటారు" },
+                { id: "C", te: "ఇతరులకు వినబడుతుంది" },
+                { id: "D", te: "కళ్ళకు శ్రమ ఉండదు" }
+            ],
+            answer: "B",
+            hint_te: "మనసులో చదువుకున్నప్పుడు ఏకాగ్రత పెరుగుతుంది.",
+            exp_te: "మౌన పఠనం వల్ల ఏకాగ్రత పెరిగి, చదువుతున్న విషయాన్ని విద్యార్థి లోతుగా, వేగంగా విశ్లేషించి అర్థం చేసుకోగలుగుతాడు."
+        },
+        {
+            id: 28, type: "methodology",
+            q_te: "ఒక ఉత్తమ ఉపాధ్యాయుడి (Best Teacher) కి ఉండాల్సిన అతి ముఖ్యమైన లక్షణం ఏమిటి?",
+            options: [
+                { id: "A", te: "కఠినంగా శిక్షించడం" },
+                { id: "B", te: "విద్యార్థుల వ్యక్తిగత భేదాలను (Individual differences) గుర్తించి బోధించడం" },
+                { id: "C", te: "పుస్తకంలోనిది యథాతథంగా చదివించడం" },
+                { id: "D", te: "సిలబస్ ను అత్యంత వేగంగా పూర్తి చేయడం" }
+            ],
+            answer: "B",
+            hint_te: "ప్రతి విద్యార్థి గ్రహణ శక్తి ఒకేలా ఉండదని తెలుసుకోవడం.",
+            exp_te: "తరగతి గదిలో అందరు విద్యార్థులు ఒకేలా ఉండరు. వారి వ్యక్తిగత భేదాలను గమనించి, వారి స్థాయికి తగ్గి బోధించడమే ఉత్తమ ఉపాధ్యాయుడి లక్షణం."
+        },
+        {
+            id: 29, type: "methodology",
+            q_te: "నిరంతర సమగ్ర మూల్యాంకనం (CCE) లోని 'నిర్మాణాత్మక మూల్యాంకనం' (FA) కు ఇచ్చే వెయిటేజీ ఎంత శాతం?",
+            options: [
+                { id: "A", te: "40%" },
+                { id: "B", te: "80%" },
+                { id: "C", te: "20%" },
+                { id: "D", te: "60%" }
+            ],
+            answer: "C",
+            hint_te: "సంగ్రహణాత్మక మూల్యాంకనానికి 80% ఉంటుంది.",
+            exp_te: "CCE విధానంలో నిర్మాణాత్మక మూల్యాంకనం (FA) కు 20% వెయిటేజీ ఇస్తారు. సంగ్రహణాత్మక మూల్యాంకనానికి (SA) 80% వెయిటేజీ ఉంటుంది."
+        },
+        {
+            id: 30, type: "methodology",
+            q_te: "తరగతి గదిలో విరివిగా ఉపయోగించే 'నల్లబల్ల' (Blackboard) ఏ రకమైన బోధనోపకరణం?",
+            options: [
+                { id: "A", te: "దృశ్య ఉపకరణం (Visual Aid)" },
+                { id: "B", te: "శ్రవణ ఉపకరణం (Audio Aid)" },
+                { id: "C", te: "దృశ్య-శ్రవణ ఉపకరణం (Audio-Visual Aid)" },
+                { id: "D", te: "క్రియాత్మక ఉపకరణం" }
+            ],
+            answer: "A",
+            hint_te: "కళ్లతో చూసి నేర్చుకునేది.",
+            exp_te: "నల్లబల్ల మీద రాసిన అక్షరాలు లేదా గీసిన చిత్రాలను విద్యార్థులు కళ్లతో చూసి నేర్చుకుంటారు కాబట్టి ఇది దృశ్య ఉపకరణం."
+        }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const contentContainer = document.getElementById("content-questions");
+    const methodologyContainer = document.getElementById("methodology-questions");
+    let isQuizActive = true;
+
+    function loadQuestions() {
+        questionsData.forEach((q, index) => {
+            let optionsHTML = '';
+            q.options.forEach(opt => {
+                optionsHTML += `
+                    <li>
+                        <label>
+                            <input type="radio" name="q${q.id}" value="${opt.id}">
+                            <b>${opt.id}.</b> <span style="margin-left: 5px;">${opt.te}</span>
+                        </label>
+                    </li>
+                `;
+            });
+
+            const questionHTML = `
+                <div class="question-card" id="card-${q.id}">
+                    <div class="question-text">
+                        ప్ర ${index + 1}. ${q.q_te}
+                    </div>
+                    <ul class="options">
+                        ${optionsHTML}
+                    </ul>
+                    <div class="btn-group">
+                        <button class="btn-hint" onclick="showHint(${q.id})">💡 సూచన</button>
+                        <button class="btn-check" onclick="checkAnswer(${q.id}, '${q.answer}')">✅ సరిచూసుకోండి</button>
+                    </div>
+                    <div id="feedback-${q.id}" class="feedback-box">
+                        <strong id="result-msg-${q.id}"></strong>
+                        <div class="explanation">
+                            <b style="color:#d35400;">వివరణ:</b> ${q.exp_te}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            if(q.type === "content") {
+                contentContainer.innerHTML += questionHTML;
+            } else {
+                methodologyContainer.innerHTML += questionHTML;
+            }
+        });
+    }
+
+    let timeLeft = 30 * 60; 
+    let timerInterval;
+
+    function startTimer() {
+        const timeText = document.getElementById('time-text');
+        const timerContainer = document.getElementById('timer');
+        
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timeText.innerHTML = "సమయం ముగిసింది!";
+                timerContainer.classList.add("timer-warning");
+                disableQuiz();
+                alert("మీ సమయం ముగిసింది! క్విజ్ లాక్ చేయబడింది.");
+            } else {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                
+                timeText.innerHTML = `సమయం: ${minutes}:${seconds}`;
+                
+                if(timeLeft <= 300) {
+                    timerContainer.classList.add("timer-warning");
+                }
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    function disableQuiz() {
+        isQuizActive = false;
+        const inputs = document.querySelectorAll('input[type="radio"]');
+        inputs.forEach(input => input.disabled = true);
+        const buttons = document.querySelectorAll('.btn-check, .btn-hint');
+        buttons.forEach(button => button.disabled = true);
+    }
+
+    const hintModal = document.getElementById("hintModal");
+    function showHint(id) {
+        if(!isQuizActive) return;
+        const q = questionsData.find(item => item.id === id);
+        document.getElementById("hintTextTe").innerText = q.hint_te;
+        hintModal.style.display = "block";
+    }
+    
+    function closeHint() { hintModal.style.display = "none"; }
+    window.onclick = function(event) {
+        if (event.target == hintModal) { hintModal.style.display = "none"; }
+    }
+
+    function checkAnswer(id, correctAnswer) {
+        if(!isQuizActive) return;
+        
+        const selectedOption = document.querySelector(`input[name="q${id}"]:checked`);
+        const feedbackBox = document.getElementById(`feedback-${id}`);
+        const resultMsg = document.getElementById(`result-msg-${id}`);
+
+        if (!selectedOption) {
+            alert("దయచేసి ముందుగా ఒక జవాబును ఎంచుకోండి!");
+            return;
+        }
+
+        feedbackBox.style.display = "block";
+        const allOptions = document.querySelectorAll(`#card-${id} .options li`);
+        const selectedOption_li = selectedOption.closest('li');
+        
+        if (selectedOption.value === correctAnswer) {
+            feedbackBox.className = "feedback-box correct";
+            resultMsg.innerText = "🎉 సరైన సమాధానం!";
+            selectedOption_li.classList.add('correct');
+            correctCount++;
+        } else {
+            feedbackBox.className = "feedback-box incorrect";
+            resultMsg.innerText = `❌ తప్పు సమాధానం. సరైన జవాబు '${correctAnswer}'.`;
+            selectedOption_li.classList.add('incorrect');
+            allOptions.forEach(option => {
+                const input = option.querySelector('input[type="radio"]');
+                if (input && input.value === correctAnswer) {
+                    option.classList.add('correct');
+                }
+            });
+        }
+        
+        document.querySelectorAll(`input[name="q${id}"]`).forEach(input => {
+            input.disabled = true;
+        });
+        
+        document.getElementById('scoreDisplay').innerText = `${correctCount}/${totalQuestions}`;
+    }
+
+    window.onload = function() {
+        loadQuestions();
+        startTimer();
+    };
+</script>
+
+</body>
+</html>
